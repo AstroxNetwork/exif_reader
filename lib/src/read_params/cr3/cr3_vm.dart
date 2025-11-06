@@ -1,4 +1,5 @@
 import 'package:iso_base_media/iso_base_media.dart';
+import 'package:random_access_source/random_access_source.dart';
 
 import '../../helpers/uint8list_extension.dart';
 import '../../makernotes/makernote_canon.dart' as canon_;
@@ -17,7 +18,8 @@ class Cr3ExifReader implements cr3_.Cr3ExifReader {
         ? f.file
         : throw Exception(
             'CR3 is only supported via a RandomAccessFile reader.');
-    final fileBox = ISOBox.fileBoxFromRandomAccessFile(raf);
+    final source = FileRASource.fromRAF(raf);
+    final fileBox = ISOBox.fileBox(source);
     final moov = await fileBox.getDirectChildByTypes({'moov'});
     final uuidList = await moov?.getDirectChildrenByTypes({'uuid'}) ?? const [];
 

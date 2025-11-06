@@ -1,5 +1,6 @@
 import 'package:brotli/brotli.dart';
 import 'package:iso_base_media/iso_base_media.dart';
+import 'package:random_access_source/random_access_source.dart';
 
 import '../../readers/file_reader.dart';
 import '../../readers/file_reader_vm.dart' as io_;
@@ -12,7 +13,8 @@ class JxlExifReader implements jxl_.JxlExifReader {
         ? fileReader.file
         : throw Exception(
             'JXL is only supported via a RandomAccessFile reader.');
-    final fileBox = ISOBox.fileBoxFromRandomAccessFile(raf);
+    final source = FileRASource.fromRAF(raf);
+    final fileBox = ISOBox.fileBox(source);
     ISOBox? child;
     do {
       child = await fileBox.nextChild();
